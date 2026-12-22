@@ -359,7 +359,7 @@ async function toShare(){
  render();step(3);$('shareMsg').textContent='מפיק PDF…';$('shareMsg').className='msg';
  try{const c=await snap();const jpg=c.toDataURL('image/jpeg',.9);$('prev3').src=jpg;
   pdfBlob=jpegToPdf(jpg,c.width,c.height);
-  pdfName=((type==='A'?'זימון פסילה ':'אישור מסירת זימון ')+$('file').value.trim()+' '+$('name').value.trim()).replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim()+'.pdf';
+  pdfName=((type==='A'?'זימון לדיון פסילה ת.הליכים ':'אישור מסירת זימון ')+$('file').value.trim()+' '+$('name').value.trim()).replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim()+'.pdf';
   $('shareMsg').textContent='✓ הטופס מוכן: '+pdfName;$('shareMsg').className='msg ok'}
  catch(e){$('shareMsg').textContent='שגיאה בהפקת PDF: '+e.message;$('shareMsg').className='msg err'}}
 async function sharePdf(){
@@ -419,7 +419,7 @@ async function sendForSigning(){
   const url=buildSignLink(),msg='זימון להחתמה – תיק '+$('file').value.trim()+'. לחץ על הקישור:';
   if(navigator.share){try{await navigator.share({title:'זימון להחתמה',text:msg,url});return}catch(e){if(e.name==='AbortError')return}}
   location.href='https://wa.me/?text='+encodeURIComponent(msg+'\n'+url);return}
- const nm=('להחתמה '+(type==='A'?'זימון פסילה ':'אישור מסירת זימון ')+$('file').value.trim()+' '+$('name').value.trim()).replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim()+'.html';
+ const nm=('להחתמה '+(type==='A'?'זימון לדיון פסילה ת.הליכים ':'אישור מסירת זימון ')+$('file').value.trim()+' '+$('name').value.trim()).replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim()+'.html';
  const f=new File([buildLockedHTML()],nm,{type:'text/html'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){
   try{await navigator.share({files:[f],title:nm,text:'זימון להחתמה – יש לפתוח את הקובץ המצורף בדפדפן Chrome.'})}catch(e){if(e.name!=='AbortError')alert('השיתוף נכשל: '+e.message)}}
