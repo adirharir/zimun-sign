@@ -159,7 +159,7 @@ ol.items li{margin-bottom:3mm;padding-right:2mm}
 <div class="app">
 <aside class="panel">
  <h1>הפקת זימון לדיון – בימ"ש לתעבורה</h1>
- <div id="lockBanner" class="lockban" hidden>🔒 <b>מצב החתמה</b> – פרטי התיק והנאשם נעולים. ניתן למלא נייד, אמצעי זיהוי, פרטי המוסר ואת החתימות, ואז "סיום ושיתוף".</div>
+ <div id="lockBanner" class="lockban" hidden>🔒 <b>מצב החתמה</b> – פרטי התיק והנאשם נעולים. ניתן למלא נייד, אמצעי זיהוי, פרטי המוסר, תאריך מסירה ואת החתימות, ואז "סיום ושיתוף".</div>
  <div class="tabs" id="tabs">
   <button id="tA" class="on" onclick="setType('A')">טופס 1<br><small>פסילה עד תום הליכים</small></button>
   <button id="tB" onclick="setType('B')">טופס 2<br><small>אישור מסירת זימון</small></button>
@@ -395,7 +395,7 @@ function jpegToPdf(dataUrl,w,h){
  const b=new Uint8Array(out.length);for(let i=0;i<out.length;i++)b[i]=out.charCodeAt(i)&255;return new Blob([b],{type:'application/pdf'})}
 
 /* ===== קובץ להחתמה ===== */
-const SIGNER_FIELDS=['phone','ident','dname','drank','dma']; // השדות היחידים שהשליח יכול לערוך
+const SIGNER_FIELDS=['phone','ident','dname','drank','dma','ddate']; // השדות היחידים שהשליח יכול לערוך
 function inChrome(){const ua=navigator.userAgent;
  return /Chrome\/\d+/.test(ua)&&!/; wv\)|Version\/\d+\.\d+ Chrome/.test(ua)&&!/SamsungBrowser|EdgA|Edg\/|OPR|YaBrowser|FBAN|FBAV|Instagram|WhatsApp|Line\/|MiuiBrowser|HuaweiBrowser/i.test(ua)}
 function applyLock(){
