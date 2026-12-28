@@ -26,7 +26,6 @@ main{padding-block:20px 48px}
 #stop{color:var(--red);font-weight:500;font-size:16px;margin-top:12px;border:1px solid currentColor;border-radius:8px;padding:10px 12px}#stop p+p{margin-top:6px}
 #qs{list-style:none;margin:14px 0 0;padding:0;counter-reset:n}#qs li{counter-increment:n;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:18px;line-height:1.4}
 #qs li::before{content:counter(n);color:var(--link);font-weight:800}#qs .k{font-weight:700}
-#rem{margin-top:16px}
 details{margin-top:22px;border:1px solid var(--line);border-radius:10px}summary{min-height:52px;padding:0 14px;display:flex;align-items:center;font-weight:700;color:var(--link);cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-inline-start:auto;font-size:22px}details[open] summary::after{content:"\2212"}
 .in{padding:0 14px 14px;font-size:16px}.in h3{font-size:16px;margin:14px 0 4px}.in ul{margin:0;padding-inline-start:18px}.in li{margin-bottom:6px}
 #prl{margin:0;padding-inline-start:34px;font-size:17px;line-height:1.5}#prl li{margin-bottom:9px;padding-inline-start:4px}#prl li::marker{color:var(--link);font-weight:800}
@@ -58,7 +57,6 @@ main{padding-block:20px 48px}
 #stop{color:var(--red);font-weight:500;font-size:16px;margin-top:12px;border:1px solid currentColor;border-radius:8px;padding:10px 12px}#stop p+p{margin-top:6px}
 #qs{list-style:none;margin:14px 0 0;padding:0;counter-reset:n}#qs li{counter-increment:n;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:18px;line-height:1.4}
 #qs li::before{content:counter(n);color:var(--link);font-weight:800}#qs .k{font-weight:700}
-#rem{margin-top:16px}
 details{margin-top:22px;border:1px solid var(--line);border-radius:10px}summary{min-height:52px;padding:0 14px;display:flex;align-items:center;font-weight:700;color:var(--link);cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-inline-start:auto;font-size:22px}details[open] summary::after{content:"\2212"}
 .in{padding:0 14px 14px;font-size:16px}.in h3{font-size:16px;margin:14px 0 4px}.in ul{margin:0;padding-inline-start:18px}.in li{margin-bottom:6px}
 #prl{margin:0;padding-inline-start:34px;font-size:17px;line-height:1.5}#prl li{margin-bottom:9px;padding-inline-start:4px}#prl li::marker{color:var(--link);font-weight:800}
@@ -73,7 +71,7 @@ mark{background:#ffe14d;color:#10161f;font-weight:700;padding:1px 5px;border-rad
 <header><div class="w"><p class="br"><span>נסיבות</span><svg viewBox="0 0 24 24" role="img" aria-label="פלוס"><rect width="24" height="24" rx="6" fill="#f08a00"/><path d="M12 5.5v13M5.5 12h13" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg></p><h1><label for="q">סמל סעיף או תיאור העבירה</label></h1><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="למשל 7777 או אור אדום"></div></header>
 <main class="w"><button type="button" id="bk" class="bk" hidden></button><p id="msg" class="mut" role="status">טוען…</p><div id="list"></div><p id="off" class="mut" role="status" style="margin-top:22px;padding-top:16px;border-top:1px solid var(--hair)">בודק זמינות ללא קליטה…</p>
 <article id="res" hidden><h2 class="hd"><b id="code"></b><span id="ttl"></span> <small id="tag" hidden></small></h2><p id="hd3">מיקום שוטר ביחס לעבירה<br>אופן זיהוי עבירה<br>מצב השטח</p><p id="pw" hidden></p><div id="stop"></div>
-<ol id="qs"></ol><p id="rem" class="mut"></p>
+<ol id="qs"></ol>
 <section id="pop" hidden><h3>מי נחשב "אוכלוסייה מיוחדת"?</h3><p>מי שמתקיים בו אחד או יותר מאלה:</p><ul><li>נהג חדש.</li><li>נהג שטרם מלאו לו 24 שנים.</li><li>נהג בעת נהיגת רכב מסחרי או רכב עבודה, שמשקלם הכולל המותר לפי רישיון הרכב עולה על 3,500 ק"ג.</li><li>נהג בעת נהיגה ברכב ציבורי.</li></ul><p class="mut">לפי ההגדרות בנוהל 02.231.14.</p></section>
 <details id="ill" hidden><summary>המחשה: איך זה נראה</summary><div class="in"><svg id="ils" viewBox="0 0 380 410" role="img" aria-label="המחשה במבט מלמעלה. התיאור בשלבים שמתחת."></svg><div id="ilg"></div><button type="button" id="ilb">הפעל</button><ol id="ilt"></ol><p id="iln" class="mut"></p></div></details>
 <details id="prc" hidden><summary>אופן טיפול</summary><div class="in"><h3 id="prh"></h3><p id="prs" hidden></p><ol id="prl"></ol><div id="prx" class="grp"></div></div></details>
@@ -92,7 +90,6 @@ const search=q=>{if(/מיקרו/.test(q))return GO.map(c=>BY[c]).filter(Boolean)
  const T=q.split(' ');return D.map(o=>{let s=0;for(const t of T){const u=t.length>3?t.replace(/(ות|ים|ה|ת)$/,''):t,w=z=>z.split(' ').some(x=>x===t||x.length===t.length+1&&x.endsWith(t)&&'הבלמוש'.includes(x[0]));const n=w(o.zt)?5:o.zt.includes(u)?3:w(o.zs)?2.5:o.zs.includes(u)?2:o.zd.includes(u)?1:0;if(!n)return null;s+=n}if(o.zt.includes(q))s+=4;if(o.zt.startsWith(q))s+=2;if(o.kind==='cam')s-=2.5;return[s,o]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).map(x=>x[1])};
 const ul=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
 const grp=a=>(a||[]).join('\n').split(/^#/m).filter(Boolean).map(b=>{const[h,...l]=b.trim().split('\n');return `<h3>${esc(h)}</h3>${ul(l)}`}).join('');
-const REM={park:'לציין גם: משך העמידה, אם היה נהג ברכב ומה אמר, אימות מספר הרכב מול הלוחית וצילום, יום או לילה ומצלמת גוף.',ped:'לציין גם: איך והיכן נעצר, איך זוהה ומה אמר, ניידת, מזג אוויר וראות, ומצלמת גוף.',ride:'לציין גם: כיווני הנסיעה, קשר עין רצוף, איך והיכן נעצר הרוכב, איך זוהה ומה אמר, מזג אוויר, ניידת ומצלמת גוף.',other:'לציין גם: איך זוהה האדם ומה אמר, ניידת ומצלמת גוף.',x:'לציין גם: כיווני הנסיעה, כביש חד-סטרי או דו-סטרי ומספר הנתיבים, קשר עין רצוף, איך והיכן נעצר הרכב, איך זוהה הנהג ומה אמר, מי עוד היה ברכב והיכן ישב, מזג אוויר וראות, מספר הניידת וסוגה, מי נהג בה, ומצלמת גוף.'};
 const row=o=>`<button type="button" data-c="${esc(o.c)}"><b>${esc(o.c)}</b><span>${esc(o.t)}</span></button>`;
 // המחשות: מבט מלמעלה. t בשניות, y קטן = קדימה. w = דרך שעברה המצלמה.
 const sm=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)},mix=(a,b,k)=>a+(b-a)*k,seg=(t,a,b)=>t>=a&&t<b;
@@ -575,9 +572,8 @@ const draw0=()=>{setIll(S.c);$('pop').hidden=!['7133','6719','7022','7023'].incl
  $('code').textContent=o.c;$('ttl').textContent=o.t;$('tag').textContent=o.fl||'';$('tag').hidden=!o.fl;$('pw').textContent=o.pw||'';$('pw').hidden=!o.pw;
  const stop=o.n.filter(isStop);if(o.alt)stop.unshift(`סמל לאכיפה במצלמה. לרישום על ידי שוטר: ${o.alt}.`);
  $('stop').hidden=!stop.length;$('stop').innerHTML=stop.map(x=>`<p>${esc(x)}</p>`).join('');
- $('qs').hidden=$('rem').hidden=!o.q;$('det').hidden=!o.p;const Q=[...(T[o.q]?.q||[])];for(const[i,t]of (o.r||BY[o.alt]?.r||[]))Q[i]=t;
+ $('qs').hidden=!o.q;$('det').hidden=!o.p;const Q=[...(T[o.q]?.q||[])];for(const[i,t]of (o.r||BY[o.alt]?.r||[]))Q[i]=t;
  $('qs').innerHTML=(o.m||[]).map(i=>Q[i]).map(x=>x[0]==='*'?`<li><span class="k">${esc(x.slice(1))}</span></li>`:`<li><span>${esc(x)}</span></li>`).join('');
- $('rem').textContent=REM[o.alt?BY[o.alt].kind:o.kind]||REM.x;
  const rest=o.n.filter(x=>!isStop(x));$('det').open=$('smp').open=false;$('smp').hidden=!o.e;$('rte').open=false;$('rte').hidden=!o.z;$('rtet').innerHTML=grp(o.z);$('prc').open=!o.q;$('prc').hidden=!o.u;$('prh').textContent=o.u?o.u[0]:'';$('prs').hidden=!o.u2;$('prs').textContent=o.u2||'';const ux=(o.u||[]).findIndex(x=>x[0]==='#');$('prx').innerHTML=ux>0?grp(o.u.slice(ux)):'';$('prl').innerHTML=(o.u||[]).slice(1,ux>0?ux:undefined).map(x=>`<li>${esc(x).replace(/==(.+?)==/g,'<mark>$1</mark>')}</li>`).join('');$('smpt').innerHTML=(o.e||[]).map(x=>`<p>${esc(x)}</p>`).join('');
  $('more').innerHTML=`<p>${/\d/.test(o.f)?'קנס '+esc(o.f)+' ש"ח, ':o.f?esc(o.f)+', ':''}${esc(o.k)} נקודות. ${o.h?'הפרה מינהלית':'עבירה'}.${o.g.length?' '+esc(o.g.join(', '))+'.':''}</p><h3>נוסח האישום</h3><p>${esc(o.d)}</p>${rest.length?`<h3>הערות החנ"א</h3>${ul(rest)}`:''}${o.v&&o.x?`<h3>דוגמאות להשלמה</h3>${ul(o.x.map(x=>'בכך ש'+x+'.'))}`:''}${o.w?`<h3>להבחין מסעיפים דומים</h3><p>${esc(o.w).replace(/(^|[^#\d])(\d{4})(?!\d)/g,(z,p,m)=>p+(BY[m]&&m!==o.c?`<button type="button" class="cd" data-c="${m}">${m}</button>`:m))}</p>`:''}<p class="mut" style="margin-top:14px">חנ"א דצמבר 2026, עמ' ${o.p}. ${o.q?'השאלות נבנו מנוסח האישום, מדף העזר לשוטר וממצגות ההדרכה. ':''}כלי עזר, אינו מחליף נוהל. לרשום רק מה שראית.</p>`};
 $('q').addEventListener('input',()=>{GI=-1;S.q=$('q').value;const q=S.q.trim();S.c=/^\d{4}$/.test(q)&&BY[q]?q:'';draw();if(S.c)$('q').blur()});
